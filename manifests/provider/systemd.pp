@@ -14,6 +14,8 @@ define wireguard::provider::systemd (
   Array[Hash[String[1], Variant[String[1], Boolean]]] $routes = [],
   Hash[String, Array[Hash[String, Any]]] $extra_networkd_sections = {},
   Array[Stdlib::IP::Address] $default_allowlist = [],
+  Optional[Array[Variant[Stdlib::IP::Address::V4,Stdlib::IP::Address::V6]]] $dns_addresses = undef,
+  Optional[Array[String]] $dns_domains = undef,
 ) {
   assert_private()
 
@@ -43,6 +45,8 @@ define wireguard::provider::systemd (
 
   $network_epp_params = {
     'interface'               => $interface,
+    'dns_addresses'           => $dns_addresses,
+    'dns_domains'             => $dns_domains,
     'addresses'               => $addresses,
     'routes'                  => $routes,
     'extra_networkd_sections' => $extra_networkd_sections,

@@ -1,5 +1,7 @@
 <%- |
     Array[Hash] $addresses,
+    Optional[Array[Variant[Stdlib::IP::Address::V4,Stdlib::IP::Address::V6]]] $dns_addresses,
+    Optional[Array[String]] $dns_domains,
     String[1] $interface,
     Array[Hash[String[1], Variant[String[1], Boolean]]] $routes,
     Hash[String, Array[Hash[String, Any]]] $extra_networkd_sections,
@@ -13,6 +15,12 @@ Name=<%= $interface %>
 DHCP=no
 IPv6AcceptRA=false
 IPForward=yes
+<% if $dns_addresses { -%>
+DNS=<%= $dns_addresses.join(' ') %>
+<% } -%>
+<% if $dns_domains { -%>
+Domains=<%= $dns_domains.join(' ') %>
+<% } -%>
 
 # for networkd >= 244 KeepConfiguration stops networkd from
 # removing routes on this interface when restarting

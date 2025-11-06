@@ -139,6 +139,8 @@ define wireguard::interface (
   Array[String[1]] $predown_cmds = [],
   Array[String[1]] $postdown_cmds = [],
   Optional[Stdlib::Port] $endpoint_port = undef,
+  Optional[Array[Variant[Stdlib::IP::Address::V4,Stdlib::IP::Address::V6]]] $dns_addresses = undef,
+  Optional[Array[String]] $dns_domains = undef,
 ) {
   include wireguard
 
@@ -348,6 +350,8 @@ define wireguard::interface (
         routes                  => $routes,
         extra_networkd_sections => $extra_networkd_sections,
         default_allowlist       => $wireguard::default_allowlist,
+        dns_addresses           => $dns_addresses,
+        dns_domains             => $dns_domains,
       }
     }
     'wgquick': {
